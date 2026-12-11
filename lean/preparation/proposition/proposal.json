@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 1$ be an integer. Write $B_n(z)=z+[-n,n]^2$ for the closed square in the real plane and $q_n=2n^2+2n+1$ for the planar closed-neighborhood majority threshold, including the center.",
+      "id": "closed-lattice-window",
+      "lean_fragment": "  ∀ n : ℕ, 1 ≤ n →\n    let embed (p : ℤ × ℤ) : ℝ × ℝ := (p.1, p.2)\n    let length (p : ℤ × ℤ) : ℕ := max p.1.natAbs p.2.natAbs\n    let directions : Finset (ℤ × ℤ) :=\n      ((Finset.Icc (0 : ℤ) (n : ℤ)) ×ˢ Finset.Icc (-(n : ℤ)) (n : ℤ)).filter\n        fun d => (0 < d.1 ∨ 0 < d.2) ∧ d.1.natAbs.Coprime d.2.natAbs\n    let H : Set (ℝ × ℝ) :=\n      ∑ d ∈ directions, segment ℝ 0 (embed ((n / length d) • d))\n    let ball (z : ℤ × ℤ) : Set (ℤ × ℤ) := {p | length (p - z) ≤ n}\n    let available (P : Set (ℝ × ℝ)) (z : ℤ × ℤ) : Set (ℤ × ℤ) :=\n      {p | p ∈ ball z ∧ embed p ∈ P}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n\\ge 1$ be an integer. Write $B_n(z)=z+[-n,n]^2$ for the closed square in the real plane and $q_n=2n^2+2n+1$ for the planar closed-neighborhood majority threshold, including the center.",
+      "id": "closed-majority-threshold",
+      "lean_fragment": "    let majority : ℤ := 2 * (n : ℤ) * (n : ℤ) + 2 * (n : ℤ) + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose one vector $d=(a,b)$ from each opposite pair of nonzero primitive integer vectors with $\\lVert d\\rVert_\\infty=\\max(|a|,|b|)\\le n$. Primitive means $\\gcd(|a|,|b|)=1$. Put $k_d=\\lfloor n/\\lVert d\\rVert_\\infty\\rfloor$ and let $H_n=\\sum_d[0,k_d d]$ be the Minkowski sum of these real segments.",
+      "id": "primitive-segment-sum",
+      "lean_fragment": "    let embed (p : ℤ × ℤ) : ℝ × ℝ := (p.1, p.2)\n    let length (p : ℤ × ℤ) : ℕ := max p.1.natAbs p.2.natAbs\n    let directions : Finset (ℤ × ℤ) :=\n      ((Finset.Icc (0 : ℤ) (n : ℤ)) ×ˢ Finset.Icc (-(n : ℤ)) (n : ℤ)).filter\n        fun d => (0 < d.1 ∨ 0 < d.2) ∧ d.1.natAbs.Coprime d.2.natAbs\n    let H : Set (ℝ × ℝ) :=\n      ∑ d ∈ directions, segment ℝ 0 (embed ((n / length d) • d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a planar lattice polytope $P$, write $\\operatorname{vert}(P)$ for its vertices and $\\partial P$ for its boundary. Define the vertex-forced lattice set and its boundary centers by\n$$\nF_n(P)=P\\cap\\mathbb Z^2\\cap\\bigcup_{v\\in\\operatorname{vert}(P)} B_n(v),\n\\qquad Z_n(P)=\\partial P\\cap F_n(P).\n$$",
+      "id": "vertex-forced-boundary-centres",
+      "lean_fragment": "    let available (P : Set (ℝ × ℝ)) (z : ℤ × ℤ) : Set (ℤ × ℤ) :=\n      {p | p ∈ ball z ∧ embed p ∈ P}\n    let boundary (P : Set (ℝ × ℝ)) : Set (ℤ × ℤ) :=\n      {z | embed z ∈ frontier P}\n    let isVertex (P : Set (ℝ × ℝ)) (v : ℤ × ℤ) : Prop :=\n      embed v ∈ P ∧\n        ∀ x ∈ P, ∀ y ∈ P, ∀ t : ℝ, 0 < t → t < 1 →\n          embed v = (1 - t) • x + t • y → x = y\n    let forcedCenters (P : Set (ℝ × ℝ)) : Set (ℤ × ℤ) :=\n      {z | z ∈ boundary P ∧ ∃ v : ℤ × ℤ, isVertex P v ∧ z ∈ available P v}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $z\\in Z_n(P)$ set $s_z=|B_n(z)\\cap P\\cap\\mathbb Z^2|-q_n$ and define",
+      "id": "boundary-slack",
+      "lean_fragment": "    let majority : ℤ := 2 * (n : ℤ) * (n : ℤ) + 2 * (n : ℤ) + 1\n    let slack (P : Set (ℝ × ℝ)) (z : ℤ × ℤ) : ℤ :=\n      ((available P z).ncard : ℤ) - majority",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $z\\in Z_n(P)$ set $s_z=|B_n(z)\\cap P\\cap\\mathbb Z^2|-q_n$ and define\n$$\nLB_n(P)=\\left|\\bigcup_{z\\in Z_n(P)}\\bigl(B_n(z)\\cap P\\cap\\mathbb Z^2\\bigr)\\right|-\\sum_{z\\in Z_n(P)}s_z.\n$$",
+      "id": "union-minus-slack",
+      "lean_fragment": "    let unionOfBalls (P : Set (ℝ × ℝ)) (centers : Set (ℤ × ℤ)) : Set (ℤ × ℤ) :=\n      {p | ∃ z ∈ centers, p ∈ available P z}\n    let majority : ℤ := 2 * (n : ℤ) * (n : ℤ) + 2 * (n : ℤ) + 1\n    let slack (P : Set (ℝ × ℝ)) (z : ℤ × ℤ) : ℤ :=\n      ((available P z).ncard : ℤ) - majority\n    let lowerBound (P : Set (ℝ × ℝ)) : ℤ :=\n      let centers := forcedCenters P\n      ((unionOfBalls P centers).ncard : ℤ) - (∑ᶠ z : ↥centers, slack P z.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The baseline count is\n$$\nA_n=\\left|\\bigcup_{z\\in\\partial H_n\\cap\\mathbb Z^2}\\bigl(B_n(z)\\cap H_n\\cap\\mathbb Z^2\\bigr)\\right|.\n$$",
+      "id": "baseline-count",
+      "lean_fragment": "    let baseCount : ℤ := ((unionOfBalls H (boundary H)).ncard : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A nonpoint lattice polytope is the real convex hull of a finite subset of $\\mathbb Z^2$ containing at least two distinct points. The summand $Q$ may be a segment or a full-dimensional polygon. Changing the representative of an opposite pair translates $H_n$ by a lattice vector and preserves all the counts in the inequality.",
+      "id": "nonpoint-lattice-summand",
+      "lean_fragment": "    ∀ vertices : Finset (ℤ × ℤ), 2 ≤ vertices.card →\n      let Q : Set (ℝ × ℝ) := convexHull ℝ {p | ∃ v ∈ vertices, embed v = p}\n      baseCount + 2 ≤ lowerBound (H + Q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that every positive integer $n$ and every nonpoint lattice polytope $Q\\subset\\mathbb R^2$ satisfy\n$$\nLB_n(H_n+Q)\\ge A_n+2,\n$$\nwhere $H_n+Q$ denotes Minkowski addition.",
+      "id": "conjectured-inequality",
+      "lean_fragment": "    ∀ vertices : Finset (ℤ × ℤ), 2 ≤ vertices.card →\n      let Q : Set (ℝ × ℝ) := convexHull ℝ {p | ∃ v ∈ vertices, embed v = p}\n      baseCount + 2 ≤ lowerBound (H + Q)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-de5242e93014031aff44e927c38d33c2a776e0d0",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement records the generating zonotope, the boundary lattice centres forced by vertices, and the union cardinality after subtracting the boundary slack. It asks for the inequality at every positive integer radius over all nonpoint planar lattice polytopes.",
+      "credit": "Navid Mehrdad proposed the tube inequality in Conjecture Seven dot Three. His paper establishes the boundary slack formula and verifies the coordinate-segment case in Proposition Seven dot Two and Appendix B. The paper acknowledges suggestions from reports on earlier drafts for the coordinate-segment formula.",
+      "motivation": "A planar core obeys a local majority condition, and its convex hull contains a required zonotope as a Minkowski summand. Mehrdad asks whether every nonpoint enlargement increases the geometric lower bound by at least two above the baseline. At radius three, the conjecture would certify a global minimum of three hundred eighty-eight points and uniqueness up to lattice translation.",
+      "statement": "Let $n\\ge 1$ be an integer. Write $B_n(z)=z+[-n,n]^2$ for the closed square in the real plane and $q_n=2n^2+2n+1$ for the planar closed-neighborhood majority threshold, including the center.\n\nChoose one vector $d=(a,b)$ from each opposite pair of nonzero primitive integer vectors with $\\lVert d\\rVert_\\infty=\\max(|a|,|b|)\\le n$. Primitive means $\\gcd(|a|,|b|)=1$. Put $k_d=\\lfloor n/\\lVert d\\rVert_\\infty\\rfloor$ and let $H_n=\\sum_d[0,k_d d]$ be the Minkowski sum of these real segments.\n\nFor a planar lattice polytope $P$, write $\\operatorname{vert}(P)$ for its vertices and $\\partial P$ for its boundary. Define the vertex-forced lattice set and its boundary centers by\n$$\nF_n(P)=P\\cap\\mathbb Z^2\\cap\\bigcup_{v\\in\\operatorname{vert}(P)} B_n(v),\n\\qquad Z_n(P)=\\partial P\\cap F_n(P).\n$$\nFor $z\\in Z_n(P)$ set $s_z=|B_n(z)\\cap P\\cap\\mathbb Z^2|-q_n$ and define\n$$\nLB_n(P)=\\left|\\bigcup_{z\\in Z_n(P)}\\bigl(B_n(z)\\cap P\\cap\\mathbb Z^2\\bigr)\\right|-\\sum_{z\\in Z_n(P)}s_z.\n$$\nThe baseline count is\n$$\nA_n=\\left|\\bigcup_{z\\in\\partial H_n\\cap\\mathbb Z^2}\\bigl(B_n(z)\\cap H_n\\cap\\mathbb Z^2\\bigr)\\right|.\n$$\n\nProve that every positive integer $n$ and every nonpoint lattice polytope $Q\\subset\\mathbb R^2$ satisfy\n$$\nLB_n(H_n+Q)\\ge A_n+2,\n$$\nwhere $H_n+Q$ denotes Minkowski addition.",
+      "title": "Mehrdad’s planar tube inequality"
+    },
+    "zh": {
+      "contribution": "形式化陈述定义了生成带状多胞体、由顶点强制纳入的边界格点，以及从闭窗并集的格点数中扣除边界松弛量之和所得的下界。它对每个正整数半径及每个非单点平面格多胞体陈述所求不等式。",
+      "credit": "Navid Mehrdad 在猜想七点三中提出带状不等式。他在论文中证明了边界松弛公式，并在命题七点二和附录乙中证明了坐标方向格线段的情形。论文在致谢中注明，早期稿件的评阅报告曾建议坐标方向线段的计数公式。",
+      "motivation": "平面格图核心满足局部多数条件，其凸包含有一个指定的闵可夫斯基加项。Mehrdad 提问，每次加入非单点格多胞体后，边界计数下界是否都比基准至少多二。在半径为三时，猜想成立将确证全局最小核心有三百八十八个点，并且在格点平移意义下唯一。",
+      "statement": "设 $n\\ge 1$ 为整数。记 $B_n(z)=z+[-n,n]^2$ 为实平面中的闭正方形，记 $q_n=2n^2+2n+1$ 为计入中心点的平面闭邻域多数阈值。\n\n对每对互为相反向量的非零本原整数向量，若其无穷范数 $\\lVert d\\rVert_\\infty=\\max(|a|,|b|)\\le n$，则选取其中一个代表 $d=(a,b)$。本原指 $\\gcd(|a|,|b|)=1$。令 $k_d=\\lfloor n/\\lVert d\\rVert_\\infty\\rfloor$，并令 $H_n=\\sum_d[0,k_d d]$ 为这些实线段的闵可夫斯基和。\n\n对平面格多胞体 $P$，记 $\\operatorname{vert}(P)$ 为其顶点集，$\\partial P$ 为其边界。定义由顶点强制纳入的格点集及其中的边界中心点\n$$\nF_n(P)=P\\cap\\mathbb Z^2\\cap\\bigcup_{v\\in\\operatorname{vert}(P)} B_n(v),\n\\qquad Z_n(P)=\\partial P\\cap F_n(P).\n$$\n对 $z\\in Z_n(P)$，令 $s_z=|B_n(z)\\cap P\\cap\\mathbb Z^2|-q_n$，并定义\n$$\nLB_n(P)=\\left|\\bigcup_{z\\in Z_n(P)}\\bigl(B_n(z)\\cap P\\cap\\mathbb Z^2\\bigr)\\right|-\\sum_{z\\in Z_n(P)}s_z.\n$$\n基准计数定义为\n$$\nA_n=\\left|\\bigcup_{z\\in\\partial H_n\\cap\\mathbb Z^2}\\bigl(B_n(z)\\cap H_n\\cap\\mathbb Z^2\\bigr)\\right|.\n$$\n\n证明对每个正整数 $n$ 和每个非单点格多胞体 $Q\\subset\\mathbb R^2$，有\n$$\nLB_n(H_n+Q)\\ge A_n+2,\n$$\n其中 $H_n+Q$ 表示闵可夫斯基和。",
+      "title": "Mehrdad 的平面带状不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-230742-AED5-MehrdadPlanarTubeInequality",
+  "review_scope": {
+    "boundary_cases": "The smallest radius is one. The window includes its boundary and centre. Collinear finite lattice sets can give a segment, and singleton summands are excluded. The inequality includes equality.",
+    "correspondence": {
+      "conclusion": "The boundary-window union count in the enlarged hull, after subtracting the total selected-centre slack, is at least the baseline count plus two.",
+      "correspondence": "The embedded integer lattice realizes lattice intersections directly. Closed sup-norm balls realize the windows. Extreme points and the topological frontier select the boundary centres, and integer cardinalities realize the comparison.",
+      "definitions": "The source and target use the planar sup norm, the primitive-direction generating zonotope, the vertex-forced boundary centres, the closed-neighbourhood majority threshold and the baseline union over the zonotope boundary.",
+      "hypotheses": "The radius is a positive integer. The summand is the real convex hull of a finite lattice set containing at least two distinct points, allowing segments of every direction and two-dimensional polygons.",
+      "reviewer": "site-review-TnPF4jlrLEh16Nium9lsTx8iXy7FlJYKVgcFL8BjxfY",
+      "scope": "The target formalizes Mehrdad’s universal geometric conjecture. The coordinate-segment case, the separate thin-ring question and the global minimum at radius three each have their own scope in the paper.",
+      "source_statement": "Conjecture Seven dot Three of Navid Mehrdad’s first arXiv version asks for an increase of at least two over the baseline in the boundary-count lower bound for every nonpoint lattice summand and every positive integer radius."
+    },
+    "dependencies": "The target imports Mathlib for the real convex hull, pointwise set operations, lattice operations, cardinality and finite-support summation. Mehrdad’s equations and definitions supply the mathematical interpretation.",
+    "domains": "Radii are natural numbers restricted to positive values. Points counted are integer pairs embedded in the real plane, and the lower-bound calculation uses integers.",
+    "nonvacuity": "At every admitted radius a coordinate unit segment is an admissible summand. The horizontal and vertical generators make the initial zonotope full dimensional and give it lattice vertices and nonempty boundary windows.",
+    "preparer": "site-publication-de5242e93014031aff44e927c38d33c2a776e0d0",
+    "reviewer": "site-review-TnPF4jlrLEh16Nium9lsTx8iXy7FlJYKVgcFL8BjxfY",
+    "source_sha256": "38378e5c39016c98f42c9c66f83bfa83847bba976d48bd12fbca4bc0fb7204af",
+    "target_digest": "871d1d95765c007b90aa2ed38e0cabe4c35e70df18b8d90e0afeee0605876c46"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Navid Mehrdad"
+    ],
+    "locator": "Conjecture Seven dot Three, on page sixteen of Section Seven, subsection One. The discussion continues on page seventeen.",
+    "path": "README.md",
+    "prior_credit": "Navid Mehrdad posed Conjecture Seven dot Three and proved the coordinate-segment case in Proposition Seven dot Two and Appendix B.",
+    "revision": "de5242e93014031aff44e927c38d33c2a776e0d0",
+    "sha256": "38378e5c39016c98f42c9c66f83bfa83847bba976d48bd12fbca4bc0fb7204af"
+  },
+  "source_digest": "38378e5c39016c98f42c9c66f83bfa83847bba976d48bd12fbca4bc0fb7204af",
+  "sources": {
+    "README.md": {
+      "sha256": "38378e5c39016c98f42c9c66f83bfa83847bba976d48bd12fbca4bc0fb7204af"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Pointwise\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    let embed (p : ℤ × ℤ) : ℝ × ℝ := (p.1, p.2)\n    let length (p : ℤ × ℤ) : ℕ := max p.1.natAbs p.2.natAbs\n    let directions : Finset (ℤ × ℤ) :=\n      ((Finset.Icc (0 : ℤ) (n : ℤ)) ×ˢ Finset.Icc (-(n : ℤ)) (n : ℤ)).filter\n        fun d => (0 < d.1 ∨ 0 < d.2) ∧ d.1.natAbs.Coprime d.2.natAbs\n    let H : Set (ℝ × ℝ) :=\n      ∑ d ∈ directions, segment ℝ 0 (embed ((n / length d) • d))\n    let ball (z : ℤ × ℤ) : Set (ℤ × ℤ) := {p | length (p - z) ≤ n}\n    let available (P : Set (ℝ × ℝ)) (z : ℤ × ℤ) : Set (ℤ × ℤ) :=\n      {p | p ∈ ball z ∧ embed p ∈ P}\n    let boundary (P : Set (ℝ × ℝ)) : Set (ℤ × ℤ) :=\n      {z | embed z ∈ frontier P}\n    let isVertex (P : Set (ℝ × ℝ)) (v : ℤ × ℤ) : Prop :=\n      embed v ∈ P ∧\n        ∀ x ∈ P, ∀ y ∈ P, ∀ t : ℝ, 0 < t → t < 1 →\n          embed v = (1 - t) • x + t • y → x = y\n    let forcedCenters (P : Set (ℝ × ℝ)) : Set (ℤ × ℤ) :=\n      {z | z ∈ boundary P ∧ ∃ v : ℤ × ℤ, isVertex P v ∧ z ∈ available P v}\n    let unionOfBalls (P : Set (ℝ × ℝ)) (centers : Set (ℤ × ℤ)) : Set (ℤ × ℤ) :=\n      {p | ∃ z ∈ centers, p ∈ available P z}\n    let majority : ℤ := 2 * (n : ℤ) * (n : ℤ) + 2 * (n : ℤ) + 1\n    let slack (P : Set (ℝ × ℝ)) (z : ℤ × ℤ) : ℤ :=\n      ((available P z).ncard : ℤ) - majority\n    let lowerBound (P : Set (ℝ × ℝ)) : ℤ :=\n      let centers := forcedCenters P\n      ((unionOfBalls P centers).ncard : ℤ) - (∑ᶠ z : ↥centers, slack P z.1)\n    let baseCount : ℤ := ((unionOfBalls H (boundary H)).ncard : ℤ)\n    ∀ vertices : Finset (ℤ × ℤ), 2 ≤ vertices.card →\n      let Q : Set (ℝ × ℝ) := convexHull ℝ {p | ∃ v ∈ vertices, embed v = p}\n      baseCount + 2 ≤ lowerBound (H + Q)\n",
+    "state": "preparing",
+    "target_digest": "871d1d95765c007b90aa2ed38e0cabe4c35e70df18b8d90e0afeee0605876c46"
+  },
+  "target_id": "proposition"
+}
