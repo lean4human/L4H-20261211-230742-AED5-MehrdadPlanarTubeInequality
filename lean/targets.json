@@ -24,6 +24,30 @@
           "value": "该不等式将加强适用于每个扩大后平面凸包的核心点数几何下界。在半径为三时，它将确证全局最小值为三百八十八个点，且最小核心在格点平移意义下唯一。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest radius is one. The window includes its boundary and centre. Collinear finite lattice sets can give a segment, and singleton summands are excluded. The inequality includes equality.",
+        "correspondence": {
+          "conclusion": "The boundary-window union count in the enlarged hull, after subtracting the total selected-centre slack, is at least the baseline count plus two.",
+          "correspondence": "The embedded integer lattice realizes lattice intersections directly. Closed sup-norm balls realize the windows. Extreme points and the topological frontier select the boundary centres, and integer cardinalities realize the comparison.",
+          "definitions": "The source and target use the planar sup norm, the primitive-direction generating zonotope, the vertex-forced boundary centres, the closed-neighbourhood majority threshold and the baseline union over the zonotope boundary.",
+          "hypotheses": "The radius is a positive integer. The summand is the real convex hull of a finite lattice set containing at least two distinct points, allowing segments of every direction and two-dimensional polygons.",
+          "reviewer": "site-review-TnPF4jlrLEh16Nium9lsTx8iXy7FlJYKVgcFL8BjxfY",
+          "scope": "The target formalizes Mehrdad’s universal geometric conjecture. The coordinate-segment case, the separate thin-ring question and the global minimum at radius three each have their own scope in the paper.",
+          "source_statement": "Conjecture Seven dot Three of Navid Mehrdad’s first arXiv version asks for an increase of at least two over the baseline in the boundary-count lower bound for every nonpoint lattice summand and every positive integer radius."
+        },
+        "dependencies": "The target imports Mathlib for the real convex hull, pointwise set operations, lattice operations, cardinality and finite-support summation. Mehrdad’s equations and definitions supply the mathematical interpretation.",
+        "domains": "Radii are natural numbers restricted to positive values. Points counted are integer pairs embedded in the real plane, and the lower-bound calculation uses integers.",
+        "evidence": {
+          "audit_sha256": "3f8f3e6528fe9144de7e619358120be7b41904e09b0861736142f3963a5836a4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6507f87bd367bac4012c1faecbf4563a87660df108c325dcdc4bf22feb08087e"
+        },
+        "nonvacuity": "At every admitted radius a coordinate unit segment is an admissible summand. The horizontal and vertical generators make the initial zonotope full dimensional and give it lattice vertices and nonempty boundary windows.",
+        "preparer": "site-publication-de5242e93014031aff44e927c38d33c2a776e0d0",
+        "reviewer": "site-review-TnPF4jlrLEh16Nium9lsTx8iXy7FlJYKVgcFL8BjxfY",
+        "source_sha256": "38378e5c39016c98f42c9c66f83bfa83847bba976d48bd12fbca4bc0fb7204af",
+        "target_digest": "871d1d95765c007b90aa2ed38e0cabe4c35e70df18b8d90e0afeee0605876c46"
+      },
       "source": {
         "authors": [
           "Navid Mehrdad"
@@ -34,7 +58,7 @@
         "revision": "de5242e93014031aff44e927c38d33c2a776e0d0",
         "sha256": "38378e5c39016c98f42c9c66f83bfa83847bba976d48bd12fbca4bc0fb7204af"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "871d1d95765c007b90aa2ed38e0cabe4c35e70df18b8d90e0afeee0605876c46"
     }
   }
