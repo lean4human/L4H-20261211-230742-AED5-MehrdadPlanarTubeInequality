@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The radius-one square is included and the weak comparison retains points on its sides and corners.",
+      "clause": "closed-lattice-window",
+      "conclusion": "The available set additionally requires the embedded lattice point to belong to the given real polytope.",
+      "definitions": "The maximum of the absolute coordinate differences is the sup norm and selects the lattice points of the closed real square.",
+      "dependencies": "The coordinatewise lattice embedding and product absolute values implement the lattice and the sup norm from Section One.",
+      "hypotheses": "The natural number radius is restricted by the same lower bound of one in the paper, the manuscript and the target.",
+      "nonvacuity": "Each closed lattice square contains its centre and is finite because both coordinates range over bounded integer intervals.",
+      "quantifiers": "The original radius ranges over every positive integer and the window is defined for every lattice centre.",
+      "scope_and_credit": "Mehrdad defines the window in the original paper before posing the planar inequality in Conjecture Seven dot Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At radius one the formula gives five and still includes the centre, in agreement with the closed-neighbourhood convention.",
+      "clause": "closed-majority-threshold",
+      "conclusion": "The target uses this integer threshold as the quantity subtracted from each available-neighbourhood cardinality.",
+      "definitions": "Twice the square of the radius plus twice the radius plus one agrees with the closed-ball threshold in Equation Two.",
+      "dependencies": "The threshold follows from the lattice graph degree and the local majority condition in Definition One dot One.",
+      "hypotheses": "The graph is planar and the count includes the centre as specified in the sentence following Equation Two.",
+      "nonvacuity": "The closed square has the square of twice the radius plus one lattice points, so its majority threshold is attainable as a window count.",
+      "quantifiers": "The planar closed-neighbourhood threshold is determined for every positive integer radius by the same expression.",
+      "scope_and_credit": "Mehrdad supplies the majority threshold as definitional context for the boundary slack used in the original conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both coordinate axes occur, vectors on the maximum-norm boundary are included, and the zero vector is excluded by the sign condition.",
+      "clause": "primitive-segment-sum",
+      "conclusion": "The finite sum of real segments is the planar generating zonotope of Equation Three up to an integer translation.",
+      "definitions": "Coprime absolute coordinates are the primitive condition, and natural division gives the paper’s floor when scaling each generating segment.",
+      "dependencies": "Reversing a generator translates its segment by an integer vector. Simultaneous lattice translation preserves the boundary, closed windows and counts.",
+      "hypotheses": "The coordinate box and sign condition impose a nonzero direction with sup norm at most the positive integer radius.",
+      "nonvacuity": "Each coordinate axis contributes a nondegenerate segment at every allowed radius, so the zonotope is full dimensional.",
+      "quantifiers": "The bounded direction set takes one vector from each opposite pair, using positive first coordinate or positive second coordinate on the vertical axis.",
+      "scope_and_credit": "The direction convention implements Mehrdad’s Equation Three and keeps the translation-invariant scope of Conjecture Seven dot Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Closed windows include their sides, and a common endpoint shared by two edges is a single member of the set of centres.",
+      "clause": "vertex-forced-boundary-centres",
+      "conclusion": "The target’s forced centres are exactly the boundary intersection of the paper’s vertex-forced set, including every qualifying centre once.",
+      "definitions": "The convex-combination criterion characterizes the extreme points of a convex polytope, and the lattice embedding restricts centres to integer coordinates.",
+      "dependencies": "The construction combines the forced set in Section Three, subsection Two, with the boundary restriction before Equation Fourteen.",
+      "hypotheses": "The polytope used here is a real lattice polytope, so every vertex of the polytope occurs among the lattice points tested by the definition.",
+      "nonvacuity": "A lattice vertex lies on the boundary of the full-dimensional enlarged hull and belongs to its own closed window.",
+      "quantifiers": "A lattice centre is selected exactly when it lies on the real boundary and there exists a hull vertex whose window contains it within the hull.",
+      "scope_and_credit": "These definitions are Mehrdad’s geometric inputs for the tube inequality, with membership represented by predicates over integer pairs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition applies to vertices as well as edge interiors. The endpoint and zero-effective-length cases use the same cardinality difference.",
+      "clause": "boundary-slack",
+      "conclusion": "The target subtracts the exact integer threshold from the exact available cardinality and supplies this value for each centre of the lower bound.",
+      "definitions": "Lemma Seven dot One equates the available lattice cardinality to the closed-majority threshold plus the slack, giving the difference in the target.",
+      "dependencies": "The local count uses the closed lattice window and the planar threshold. The edge formula is a proved identity for that same slack.",
+      "hypotheses": "For the enlarged hull in the conjecture, the lemma applies along its edges, with zero allowed as the effective length of a long primitive direction.",
+      "nonvacuity": "Each selected centre is available within its own window, and the window is finite for every positive integer radius.",
+      "quantifiers": "A slack value is evaluated separately for each selected boundary centre at the same radius.",
+      "scope_and_credit": "Mehrdad proves the slack identity in Lemma Seven dot One and uses it to formulate the later open conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Overlapping windows share lattice points in the union while the corresponding slacks still contribute once per centre.",
+      "clause": "union-minus-slack",
+      "conclusion": "The lower bound is the union cardinality minus the sum of slacks, using integer arithmetic for both the counts and the subtraction.",
+      "definitions": "Existential membership implements a set union, and the finite-support sum over the subtype indexes one slack value per selected centre.",
+      "dependencies": "The construction is exactly Equation Fourteen. Boundedness supplies finite cardinalities for all sets whose counts enter the expression.",
+      "hypotheses": "The hull is bounded, and the selected centres are lattice points of the hull, so the subtype is finite and the sum has finite support.",
+      "nonvacuity": "The selected boundary includes lattice vertices, and each such vertex lies in its own available window within the hull.",
+      "quantifiers": "The union and the sum both range over precisely the selected vertex-forced boundary centres of the enlarged hull.",
+      "scope_and_credit": "Mehrdad introduces the bound and proves its interpretation for cores with that hull. The conjecture compares the bound as a geometric quantity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zonotope is compact and its boundary is the topological frontier. A point in overlapping windows contributes one unit to the baseline.",
+      "clause": "baseline-count",
+      "conclusion": "The target takes the integer cardinality of the union and compares the enlarged-hull bound against this baseline plus two.",
+      "definitions": "This union of closed windows intersected with the zonotope and the lattice is the boundary-forced set whose size opens Section Six.",
+      "dependencies": "The baseline combines Section Three, subsection Two, with the opening definition in Section Six and the count following Equation Fourteen.",
+      "hypotheses": "The baseline uses the same positive radius and the unexpanded generating zonotope, with centres restricted to its real boundary.",
+      "nonvacuity": "The coordinate segments ensure a full-dimensional lattice zonotope with lattice vertices and a nonempty boundary-window union.",
+      "quantifiers": "For a fixed positive radius the baseline union ranges over every lattice point on the boundary of the generating zonotope.",
+      "scope_and_credit": "The counted quantity is the baseline specified by Mehrdad and used on the right-hand side of Conjecture Seven dot Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two distinct collinear lattice points are allowed, and a singleton is excluded by the cardinality restriction.",
+      "clause": "nonpoint-lattice-summand",
+      "conclusion": "The Minkowski sum of the generating zonotope and the real convex hull of the lattice point set is the hull tested by the inequality.",
+      "definitions": "Their convex hulls over the reals are precisely the nonpoint lattice polytopes in the real plane. Distinct input points have distinct embeddings.",
+      "dependencies": "The finite-set model uses the coordinatewise embedding and real convex hull. It realizes each nonpoint lattice polytope by its finite vertex set.",
+      "hypotheses": "The hypothesis allows every segment direction and every two-dimensional lattice polygon, with no separate feasibility hypothesis on the enlarged hull.",
+      "nonvacuity": "The convex hull of the origin and a coordinate unit vector is an allowed segment, and a triangle of three lattice points gives a polygon example.",
+      "quantifiers": "For each positive radius the target ranges over all finite sets of lattice points containing at least two distinct points.",
+      "scope_and_credit": "Mehrdad states the full nonpoint domain, discusses why segments alone cannot cover it, and gives the coordinate-segment case separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison is weak, so equality is permitted. The smallest allowed radius and nontrivial segments remain in scope.",
+      "clause": "conjectured-inequality",
+      "conclusion": "The Lean comparison places the baseline plus two on the smaller side and the geometric lower bound for the Minkowski enlargement on the larger side.",
+      "definitions": "The reference value is the baseline for the radius, and the enlarged hull is the pointwise set addition of the zonotope and the summand.",
+      "dependencies": "The baseline and enlarged-hull bound come from the boundary-forced count and Equation Fourteen. Their difference is compared in the integers.",
+      "hypotheses": "The only restrictions are positive integer radius and a nonpoint lattice summand in the real plane, exactly as in the original conjecture.",
+      "nonvacuity": "The quantified domain includes radius one and a coordinate unit segment, so the final implication has realizable inputs.",
+      "quantifiers": "The target universally quantifies the positive integer radius and all nonpoint lattice polytope summands, as in the three lines of Conjecture Seven dot Three.",
+      "scope_and_credit": "Navid Mehrdad posed Conjecture Seven dot Three. The nearby radius-three minimum is stated as a consequence, and the thin-ring question is posed separately.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6507f87bd367bac4012c1faecbf4563a87660df108c325dcdc4bf22feb08087e",
+  "repository": "lean4human/L4H-20261211-230742-AED5-MehrdadPlanarTubeInequality",
+  "reviewer_operation": "site-review-TnPF4jlrLEh16Nium9lsTx8iXy7FlJYKVgcFL8BjxfY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and the target account for every condition and operation in Conjecture Seven dot Three of Mehrdad’s first arXiv version. Equations Two and Three give the closed-neighbourhood threshold and generating zonotope, Section Three gives the forced sets, Section Six gives the baseline count and Section Seven defines the slack and the lower bound. The checked clauses preserve both universal quantifiers, the complete class of nonpoint planar lattice summands, and the weak comparison with an increment of two.",
+  "source_digest": "38378e5c39016c98f42c9c66f83bfa83847bba976d48bd12fbca4bc0fb7204af",
+  "target_id": "proposition"
+}
