@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-230742-AED5-MehrdadPlanarTubeInequality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 1$ be an integer. Write $B_n(z)=z+[-n,n]^2$ for the closed square in the real plane and $q_n=2n^2+2n+1$ for the planar closed-neighborhood majority threshold, including the center.\n\nChoose one vector $d=(a,b)$ from each opposite pair of nonzero primitive integer vectors with $\\lVert d\\rVert_\\infty=\\max(|a|,|b|)\\le n$. Primitive means $\\gcd(|a|,|b|)=1$. Put $k_d=\\lfloor n/\\lVert d\\rVert_\\infty\\rfloor$ and let $H_n=\\sum_d[0,k_d d]$ be the Minkowski sum of these real segments.\n\nFor a planar lattice polytope $P$, write $\\operatorname{vert}(P)$ for its vertices and $\\partial P$ for its boundary. Define the vertex-forced lattice set and its boundary centers by\n$$\nF_n(P)=P\\cap\\mathbb Z^2\\cap\\bigcup_{v\\in\\operatorname{vert}(P)} B_n(v),\n\\qquad Z_n(P)=\\partial P\\cap F_n(P).\n$$\nFor $z\\in Z_n(P)$ set $s_z=|B_n(z)\\cap P\\cap\\mathbb Z^2|-q_n$ and define\n$$\nLB_n(P)=\\left|\\bigcup_{z\\in Z_n(P)}\\bigl(B_n(z)\\cap P\\cap\\mathbb Z^2\\bigr)\\right|-\\sum_{z\\in Z_n(P)}s_z.\n$$\nThe baseline count is\n$$\nA_n=\\left|\\bigcup_{z\\in\\partial H_n\\cap\\mathbb Z^2}\\bigl(B_n(z)\\cap H_n\\cap\\mathbb Z^2\\bigr)\\right|.\n$$\n\nProve that every positive integer $n$ and every nonpoint lattice polytope $Q\\subset\\mathbb R^2$ satisfy\n$$\nLB_n(H_n+Q)\\ge A_n+2,\n$$\nwhere $H_n+Q$ denotes Minkowski addition.",
+          "title": "Mehrdad’s planar tube inequality",
+          "value": "The inequality would strengthen the geometric lower bound on core size for every enlarged planar hull. At radius three it would certify the global minimum of three hundred eighty-eight points and uniqueness of the minimizer up to lattice translation."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 1$ 为整数。记 $B_n(z)=z+[-n,n]^2$ 为实平面中的闭正方形，记 $q_n=2n^2+2n+1$ 为计入中心点的平面闭邻域多数阈值。\n\n对每对互为相反向量的非零本原整数向量，若其无穷范数 $\\lVert d\\rVert_\\infty=\\max(|a|,|b|)\\le n$，则选取其中一个代表 $d=(a,b)$。本原指 $\\gcd(|a|,|b|)=1$。令 $k_d=\\lfloor n/\\lVert d\\rVert_\\infty\\rfloor$，并令 $H_n=\\sum_d[0,k_d d]$ 为这些实线段的闵可夫斯基和。\n\n对平面格多胞体 $P$，记 $\\operatorname{vert}(P)$ 为其顶点集，$\\partial P$ 为其边界。定义由顶点强制纳入的格点集及其中的边界中心点\n$$\nF_n(P)=P\\cap\\mathbb Z^2\\cap\\bigcup_{v\\in\\operatorname{vert}(P)} B_n(v),\n\\qquad Z_n(P)=\\partial P\\cap F_n(P).\n$$\n对 $z\\in Z_n(P)$，令 $s_z=|B_n(z)\\cap P\\cap\\mathbb Z^2|-q_n$，并定义\n$$\nLB_n(P)=\\left|\\bigcup_{z\\in Z_n(P)}\\bigl(B_n(z)\\cap P\\cap\\mathbb Z^2\\bigr)\\right|-\\sum_{z\\in Z_n(P)}s_z.\n$$\n基准计数定义为\n$$\nA_n=\\left|\\bigcup_{z\\in\\partial H_n\\cap\\mathbb Z^2}\\bigl(B_n(z)\\cap H_n\\cap\\mathbb Z^2\\bigr)\\right|.\n$$\n\n证明对每个正整数 $n$ 和每个非单点格多胞体 $Q\\subset\\mathbb R^2$，有\n$$\nLB_n(H_n+Q)\\ge A_n+2,\n$$\n其中 $H_n+Q$ 表示闵可夫斯基和。",
+          "title": "Mehrdad 的平面带状不等式",
+          "value": "该不等式将加强适用于每个扩大后平面凸包的核心点数几何下界。在半径为三时，它将确证全局最小值为三百八十八个点，且最小核心在格点平移意义下唯一。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Navid Mehrdad"
+        ],
+        "locator": "Conjecture Seven dot Three, on page sixteen of Section Seven, subsection One. The discussion continues on page seventeen.",
+        "path": "README.md",
+        "prior_credit": "Navid Mehrdad posed Conjecture Seven dot Three and proved the coordinate-segment case in Proposition Seven dot Two and Appendix B.",
+        "revision": "de5242e93014031aff44e927c38d33c2a776e0d0",
+        "sha256": "38378e5c39016c98f42c9c66f83bfa83847bba976d48bd12fbca4bc0fb7204af"
+      },
+      "state": "preparing",
+      "target_digest": "871d1d95765c007b90aa2ed38e0cabe4c35e70df18b8d90e0afeee0605876c46"
+    }
+  }
 }
